@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmação VIP - Business Intelligence Experience</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- RESET & BASE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: radial-gradient(circle at center, #1a3c6e 0%, #050a14 100%); /* Gradiente Azul Royal Profundo */
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* --- TIPOGRAFIA DOURADA --- */
+        .text-gold {
+            color: #D4AF37;
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .border-gold {
+            border-color: #D4AF37 !important;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+
+        /* --- LAYOUT GLOBAL --- */
+        .container {
+            display: flex;
+            width: 100%;
+            max-width: 1300px; /* Aumentei um pouco para caber o layout lateral */
+            min-height: 80vh;
+            margin: 20px auto;
+            padding: 20px;
+            gap: 40px;
+        }
+
+        /* --- LADO ESQUERDO (CONVITE) --- */
+        .left-panel {
+            flex: 1.4; /* Aumentei a proporção para caber as duas colunas internas */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo-area {
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4));
+        }
+
+        .event-title {
+            font-size: 2.8rem;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* --- NOVO LAYOUT INTERNO: Texto + Detalhes Lado a Lado --- */
+        .content-row {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .text-col {
+            flex: 1.2;
+        }
+
+        .details-col {
+            flex: 0.8;
+            border-left: 1px solid rgba(212, 175, 55, 0.3);
+            padding-left: 30px;
+        }
+
+        .headline {
+            font-size: 1.2rem;
+            color: #D4AF37;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .invite-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #e0e0e0;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        /* Detalhes Verticais agora */
+        .details-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .detail-item i {
+            font-size: 1.2rem;
+            color: #D4AF37;
+            margin-top: 3px; /* Alinhar com o título */
+        }
+
+        .detail-info h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #8fa3bf;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        .detail-info p {
+            font-size: 1rem;
+            color: white;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* --- LADO DIREITO (CARD RSVP) --- */
+        .right-panel {
+            flex: 0.8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rsvp-card {
+            background: rgba(10, 20, 40, 0.7);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 40px;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .rsvp-title {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group i {
+            position: absolute;
+            left: 0;
+            top: 12px;
+            color: #D4AF37;
+            font-size: 1.1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #4a5d7a;
+            padding: 10px 10px 10px 35px;
+            color: white;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-bottom: 1px solid #D4AF37;
+            background: linear-gradient(to top, rgba(212, 175, 55, 0.05), transparent);
+        }
+
+        .form-input::placeholder {
+            color: #6c7f9c;
+        }
+
+        .btn-gold {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to bottom, #cfc09f 0%,#ffecb3 50%,#b39c68 100%);
+            border: none;
+            color: #0b121e;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-radius: 2px;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .footer-note {
+            display: block;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c7f9c;
+            margin-top: 20px;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+            }
+            .left-panel {
+                padding: 20px;
+            }
+            .content-row {
+                flex-direction: column; /* Empilha texto e detalhes em telas médias/pequenas */
+                gap: 30px;
+            }
+            .details-col {
+                border-left: none;
+                border-top: 1px solid rgba(212, 175, 55, 0.3);
+                padding-left: 0;
+                padding-top: 30px;
+                width: 100%;
+            }
+            .details-list {
+                flex-direction: row; /* Volta a ficar lado a lado em mobile se houver espaço, ou wrap */
+                flex-wrap: wrap;
+                justify-content: space-between;
+            }
+            .right-panel {
+                padding-bottom: 40px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .details-list {
+                flex-direction: column;
+            }
+            .event-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- LADO ESQUERDO: CONTEÚDO -->
+        <div class="left-panel">
+            <div class="logo-area">
+                <i class="fa-solid fa-brain logo-icon"></i>
+                <h1 class="event-title">BUSINESS INTELLIGENCE <br><span class="text-gold">EXPERIENCE</span></h1>
+            </div>
+
+            <!-- BLOCO DE CONTEÚDO DIVIDIDO: TEXTO | DETALHES -->
+            <div class="content-row">
+                <!-- Coluna 1: Texto -->
+                <div class="text-col">
+                    <h2 class="headline">Confirmação de Presença</h2>
+                    <p class="invite-text">
+                        Prezado(a) líder,<br><br>
+                        Você foi selecionado para este encontro restrito. 
+                        Sua presença é fundamental para o debate estratégico sobre o futuro da IA nos negócios com o <strong>Grupo NexusMind</strong>.
+                    </p>
+                    <p class="invite-text">
+                        Prepare-se para uma noite de insights exclusivos e networking de alto nível.
+                    </p>
+                </div>
+
+                <!-- Coluna 2: Detalhes (Lateral) -->
+                <div class="details-col">
+                    <div class="details-list">
+                        <div class="detail-item">
+                            <i class="fa-regular fa-calendar"></i>
+                            <div class="detail-info">
+                                <h4>Data</h4>
+                                <p>15 de Março de 2026</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-regular fa-clock"></i>
+                            <div class="detail-info">
+                                <h4>Horário</h4>
+                                <p>19h00 - Welcome Coffee</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div class="detail-info">
+                                <h4>Local</h4>
+                                <p>Grand Hotel BH<br>Salão Nobre</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LADO DIREITO: FORMULÁRIO -->
+        <div class="right-panel">
+            <div class="rsvp-card">
+                <h3 class="rsvp-title">Finalize sua <span class="text-gold">Inscrição VIP</span></h3>
+                
+                <form onsubmit="event.preventDefault(); alert('Inscrição confirmada com sucesso! Entraremos em contato.');" method="POST">
+                    <div class="form-group">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" class="form-input" placeholder="Nome Completo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <i class="fa-solid fa-building"></i>
+                        <input type="text" class="form-input" placeholder="Empresa e Cargo Atual" required>
+                    </div>
+
+                    <div class="form-group">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" class="form-input" placeholder="E-mail Corporativo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <input type="tel" class="form-input" placeholder="Celular / WhatsApp (Concierge)" required>
+                    </div>
+
+                    <button type="submit" class="btn-gold">CONFIRMAR MINHA PRESENÇA</button>
+                    
+                    <small class="footer-note">
+                        Evento restrito a convidados. <br>Em caso de dúvidas, contate o concierge do Grupo NexusMind.
+                    </small>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
